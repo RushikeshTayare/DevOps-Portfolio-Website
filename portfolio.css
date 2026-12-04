@@ -190,6 +190,30 @@ main::before {
   place-items: center;
 }
 
+.profile-visual::before,
+.profile-visual::after {
+  content: "";
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.profile-visual::before {
+  inset: -2px;
+  border: 1px solid rgba(103, 215, 195, .48);
+  box-shadow:
+    0 0 18px rgba(103, 215, 195, .12),
+    inset 0 0 12px rgba(120, 153, 220, .08);
+}
+
+.profile-visual::after {
+  inset: -12px;
+  border: 1px solid rgba(120, 153, 220, .16);
+  border-top-color: rgba(103, 215, 195, .58);
+  border-right-color: rgba(170, 160, 223, .28);
+  box-shadow: 0 0 28px rgba(120, 153, 220, .08);
+}
+
 .profile-photo {
   display: block;
   position: relative;
@@ -197,18 +221,28 @@ main::before {
   width: 144px;
   height: 144px;
   flex: 0 0 144px;
-  border: 2px solid rgba(98, 229, 210, .72);
+  border: 3px solid transparent;
   border-radius: 50%;
   object-fit: cover;
-  box-shadow: 0 0 0 7px rgba(98, 229, 210, .08), 0 14px 36px rgba(0, 0, 0, .32);
+  background:
+    linear-gradient(#101b30, #101b30) padding-box,
+    linear-gradient(135deg, var(--cyan), var(--blue) 58%, var(--purple)) border-box;
+  box-shadow:
+    0 0 0 5px rgba(9, 16, 31, .96),
+    0 0 0 6px rgba(103, 215, 195, .16),
+    0 16px 38px rgba(0, 0, 0, .36),
+    0 0 30px rgba(103, 215, 195, .08);
 }
 
 .profile-orbit {
   position: absolute;
-  inset: -8px;
-  border: 1px dashed rgba(98, 229, 210, .28);
+  z-index: 2;
+  inset: -12px;
+  border: 1px solid transparent;
+  border-top-color: rgba(103, 215, 195, .42);
+  border-left-color: rgba(120, 153, 220, .22);
   border-radius: 50%;
-  animation: profile-spin 18s linear infinite;
+  animation: profile-spin 22s linear infinite;
 }
 
 .profile-orbit::before,
