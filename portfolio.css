@@ -709,15 +709,15 @@ body {
 }
 
 .profile-visual {
-  width: 184px;
-  height: 184px;
-  flex-basis: 184px;
+  width: 252px;
+  height: 252px;
+  flex-basis: 252px;
 }
 
 .profile-photo {
-  width: 184px;
-  height: 184px;
-  flex-basis: 184px;
+  width: 252px;
+  height: 252px;
+  flex-basis: 252px;
   filter: saturate(.92) contrast(1.04);
 }
 
@@ -1043,7 +1043,28 @@ body {
 
 @media (max-width: 900px) {
   .hero {
-    grid-template-columns: 1fr 390px;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 30px;
+  }
+
+  .hero-copy {
+    max-width: 700px;
+  }
+
+  .terminal-wrap {
+    width: min(100%, 600px);
+    justify-self: center;
+  }
+
+  .hero-profile {
+    gap: 14px;
+  }
+
+  .profile-visual,
+  .profile-photo {
+    width: 220px;
+    height: 220px;
+    flex-basis: 220px;
   }
 
   .hero h1 {
@@ -1098,15 +1119,15 @@ body {
   }
 
   .profile-visual {
-    width: 148px;
-    height: 148px;
-    flex-basis: 148px;
+    width: 192px;
+    height: 192px;
+    flex-basis: 192px;
   }
 
   .profile-photo {
-    width: 148px;
-    height: 148px;
-    flex-basis: 148px;
+    width: 192px;
+    height: 192px;
+    flex-basis: 192px;
   }
 
   .hero h1 {
@@ -1187,6 +1208,15 @@ body {
 
   .contact-aside {
     width: 100%;
+  }
+}
+
+@media (max-width: 380px) {
+  .profile-visual,
+  .profile-photo {
+    width: 172px;
+    height: 172px;
+    flex-basis: 172px;
   }
 }
 
