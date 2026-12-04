@@ -1,7 +1,7 @@
 .hero-profile {
   display: flex;
   align-items: center;
-  gap: 18px;
+  gap: 72px;
   margin-bottom: 24px;
 }
 
@@ -569,7 +569,7 @@ button:focus-visible {
 
 @media (max-width: 600px) {
   .hero-profile {
-    gap: 14px;
+    gap: 28px;
   }
 
   .hero-stats {
@@ -1278,7 +1278,7 @@ body {
   }
 
   .hero-profile {
-    gap: 14px;
+    gap: 48px;
   }
 
   .profile-visual,
