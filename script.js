@@ -97,7 +97,7 @@ if ('IntersectionObserver' in window) {
   }, { threshold: .12 });
 
   document.querySelectorAll(
-    '.hero-profile, .hero h1, .hero-lede, .cloud-flow, .hero-actions, .hero-note, .terminal-wrap, .section-heading, .repo-card, .skill-card, .resume-card, .about-content'
+    '.hero-profile, .hero h1, .hero-lede, .cloud-flow, .hero-actions, .hero-note, .terminal-wrap, .section-heading, .repo-card, .tool-tile, .resume-card, .about-content'
   ).forEach((element) => {
     element.classList.add('reveal');
     revealObserver.observe(element);
