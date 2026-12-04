@@ -297,6 +297,22 @@ main::before {
   animation: live-pulse 1.8s ease-out infinite;
 }
 
+.profile-live {
+  box-shadow:
+    0 7px 20px rgba(0, 0, 0, .28),
+    0 0 14px rgba(103, 215, 195, .10);
+  animation: live-badge-glow 2.4s ease-in-out infinite;
+}
+
+@keyframes live-badge-glow {
+  0%, 100% {
+    border-color: rgba(103, 215, 195, .35);
+  }
+  50% {
+    border-color: rgba(103, 215, 195, .72);
+  }
+}
+
 .live-clock {
   display: inline-flex;
   align-items: center;
@@ -1586,4 +1602,24 @@ body {
   .site-cursor {
     display: none;
   }
+}
+
+.profile-live,
+.profile-live i,
+.profile-orbit {
+  animation-duration: 1.8s !important;
+  animation-iteration-count: infinite !important;
+}
+
+.profile-live {
+  animation-name: live-badge-glow !important;
+}
+
+.profile-live i {
+  animation-name: live-pulse !important;
+}
+
+.profile-orbit {
+  animation-name: profile-spin !important;
+  animation-duration: 22s !important;
 }

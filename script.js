@@ -71,7 +71,11 @@ const updateClock = () => {
 };
 
 updateClock();
-window.setInterval(updateClock, 1000);
+window.clearInterval(window.__liveClockInterval);
+window.__liveClockInterval = window.setInterval(updateClock, 1000);
+document.addEventListener('visibilitychange', () => {
+  if (!document.hidden) updateClock();
+});
 
 const sections = document.querySelectorAll('main section[id]');
 const navLinksList = document.querySelectorAll('.nav-links a[href^="#"]');
