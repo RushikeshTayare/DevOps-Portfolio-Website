@@ -1223,6 +1223,241 @@ body {
     var(--bg);
 }
 
+.certifications-section {
+  background:
+    radial-gradient(ellipse 42% 28% at 8% 12%, rgba(103, 215, 195, .055), transparent 70%),
+    #0d1322;
+  border-top: 1px solid rgba(154, 174, 213, .11);
+  border-bottom: 1px solid rgba(154, 174, 213, .11);
+}
+
+.credential-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.credential-card {
+  display: grid;
+  grid-template-columns: 180px minmax(0, 1fr);
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: linear-gradient(145deg, rgba(20, 36, 61, .96), rgba(12, 22, 40, .96));
+  box-shadow: 0 12px 34px rgba(0, 0, 0, .16);
+  transition: transform .2s, border-color .2s, box-shadow .2s;
+}
+
+.credential-card:hover {
+  transform: translateY(-3px);
+  border-color: rgba(98, 229, 210, .38);
+  box-shadow: 0 16px 42px rgba(0, 0, 0, .24), 0 0 24px rgba(98, 229, 210, .055);
+}
+
+.credential-preview {
+  position: relative;
+  display: flex;
+  min-height: 260px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  padding: 22px 14px;
+  color: #1a2432;
+}
+
+.credential-provider {
+  position: absolute;
+  top: 13px;
+  left: 13px;
+  z-index: 2;
+  font: 700 8px var(--mono);
+  letter-spacing: .7px;
+  text-transform: uppercase;
+  opacity: .72;
+}
+
+.claude-preview {
+  background: #ef806d;
+}
+
+.claude-code-preview {
+  background: #62a999;
+}
+
+.ibm-preview {
+  background: linear-gradient(145deg, #172b67, #3557a5);
+  color: #edf4ff;
+}
+
+.openai-preview {
+  background: linear-gradient(145deg, #84a7d8, #a78ad5);
+  color: #19202d;
+}
+
+.credential-badge {
+  display: flex;
+  width: 138px;
+  height: 138px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50% 46% 52% 48%;
+  text-align: center;
+  box-shadow: 0 12px 24px rgba(22, 30, 48, .16);
+  transform: rotate(-2deg);
+}
+
+.credential-badge i {
+  display: grid;
+  width: 44px;
+  height: 44px;
+  margin-bottom: 7px;
+  place-items: center;
+  border: 2px solid currentColor;
+  border-radius: 50%;
+  font: 700 13px var(--mono);
+  font-style: normal;
+}
+
+.credential-badge b {
+  font-size: 15px;
+  line-height: 1.08;
+  letter-spacing: -.5px;
+}
+
+.claude-badge,
+.claude-code-badge {
+  background: #f8eddf;
+}
+
+.claude-code-badge {
+  background: #dff2e9;
+}
+
+.ibm-badge {
+  border: 4px solid rgba(255, 255, 255, .9);
+  background: #f3f6ff;
+  color: #17366e;
+  border-radius: 14px;
+  transform: none;
+}
+
+.ibm-badge i {
+  border: 0;
+  border-radius: 0;
+  color: #4a70c7;
+  font-size: 15px;
+}
+
+.openai-badge {
+  background: rgba(255, 255, 255, .88);
+  border-radius: 18px;
+  transform: none;
+}
+
+.openai-badge i {
+  border-radius: 14px;
+  font-size: 11px;
+}
+
+.credential-content {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  padding: 20px;
+}
+
+.credential-category {
+  margin-bottom: 5px;
+  color: #8290aa;
+  font: 8px var(--mono);
+  letter-spacing: .8px;
+}
+
+.credential-content h3 {
+  margin: 0 0 8px;
+  color: var(--text);
+  font-size: 16px;
+  line-height: 1.25;
+}
+
+.credential-content p {
+  flex: 1;
+  margin: 0 0 12px;
+  color: #98a7c0;
+  font-size: 10px;
+  line-height: 1.75;
+}
+
+.credential-meta {
+  display: grid;
+  gap: 2px;
+  margin-bottom: 12px;
+  padding-top: 10px;
+  border-top: 1px solid var(--line);
+  color: #8492aa;
+  font: 8px var(--mono);
+  line-height: 1.55;
+}
+
+.credential-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  color: var(--cyan);
+  font-size: 9px;
+  font-weight: 700;
+}
+
+.credential-actions span {
+  padding-left: 3px;
+}
+
+.credential-actions a:hover {
+  color: #a6f4e7;
+}
+
+@media (max-width: 900px) {
+  .credential-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 650px) {
+  .credential-card {
+    grid-template-columns: 138px minmax(0, 1fr);
+  }
+
+  .credential-preview {
+    min-height: 250px;
+  }
+
+  .credential-badge {
+    width: 116px;
+    height: 116px;
+  }
+
+  .credential-content {
+    padding: 16px;
+  }
+
+  .credential-content p {
+    font-size: 9px;
+  }
+}
+
+@media (max-width: 380px) {
+  .credential-card {
+    grid-template-columns: 1fr;
+  }
+
+  .credential-preview {
+    min-height: 220px;
+  }
+}
+
 .skills-section {
   background:
     linear-gradient(120deg, rgba(103, 215, 195, .025), transparent 55%),
@@ -2074,5 +2309,132 @@ body {
 
   .contact-inner {
     border-radius: 18px;
+  }
+}
+
+.pointer-glow {
+  position: fixed;
+  z-index: 4;
+  left: var(--pointer-x, -300px);
+  top: var(--pointer-y, -300px);
+  width: 320px;
+  height: 320px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(103, 215, 195, .09), transparent 68%);
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(-50%, -50%);
+  transition: opacity .25s ease;
+  mix-blend-mode: screen;
+}
+
+.pointer-glow.is-visible {
+  opacity: 1;
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .hero {
+    perspective: 1200px;
+  }
+
+  .hero::after {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    right: 3%;
+    bottom: 18%;
+    width: 420px;
+    height: 420px;
+    border: 1px solid rgba(103, 215, 195, .07);
+    border-radius: 50%;
+    box-shadow:
+      0 0 0 42px rgba(124, 157, 255, .018),
+      0 0 0 84px rgba(103, 215, 195, .012);
+    transform: rotateX(68deg) rotateZ(-18deg);
+    pointer-events: none;
+  }
+
+  .depth-card {
+    --tilt-x: 0deg;
+    --tilt-y: 0deg;
+    --shine-x: 50%;
+    --shine-y: 50%;
+    transform-style: preserve-3d;
+    transform:
+      perspective(900px)
+      translateZ(0)
+      rotateX(var(--tilt-x))
+      rotateY(var(--tilt-y));
+    transition:
+      transform .14s ease-out,
+      border-color .2s,
+      box-shadow .2s,
+      background .2s;
+    will-change: transform;
+  }
+
+  .depth-card::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 5;
+    border-radius: inherit;
+    background:
+      radial-gradient(
+        240px circle at var(--shine-x) var(--shine-y),
+        rgba(255, 255, 255, .14),
+        transparent 58%
+      );
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity .18s ease;
+  }
+
+  .depth-card.is-tilting {
+    box-shadow:
+      18px 24px 48px rgba(0, 0, 0, .28),
+      0 0 34px rgba(103, 215, 195, .07);
+  }
+
+  .depth-card.is-tilting::after {
+    opacity: .72;
+  }
+
+  .depth-card > * {
+    transform: translateZ(12px);
+  }
+
+  .repo-card.depth-card:hover,
+  .skill-card.depth-card:hover,
+  .resume-card.depth-card:hover,
+  .credential-card.depth-card:hover,
+  .tool-tile.depth-card:hover {
+    border-color: rgba(103, 215, 195, .48);
+  }
+
+  .profile-visual.depth-card {
+    transform:
+      perspective(700px)
+      rotateX(var(--tilt-x))
+      rotateY(var(--tilt-y))
+      translateZ(18px);
+  }
+
+  .cloud-flow.depth-card {
+    transform:
+      perspective(900px)
+      rotateX(var(--tilt-x))
+      rotateY(var(--tilt-y))
+      translateZ(8px);
+  }
+
+  .reveal.depth-card.is-visible {
+    opacity: 1;
+  }
+}
+
+@media (max-width: 650px) {
+  .pointer-glow {
+    display: none;
   }
 }

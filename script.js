@@ -77,6 +77,59 @@ document.addEventListener('visibilitychange', () => {
   if (!document.hidden) updateClock();
 });
 
+const depthEffect = window.matchMedia(
+  '(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)'
+);
+
+if (depthEffect.matches) {
+  document.documentElement.classList.add('has-depth-effect');
+
+  const pointerGlow = document.querySelector('.pointer-glow');
+  let glowFrame = 0;
+
+  window.addEventListener('pointermove', (event) => {
+    if (event.pointerType !== 'mouse') return;
+    window.cancelAnimationFrame(glowFrame);
+    glowFrame = window.requestAnimationFrame(() => {
+      document.documentElement.style.setProperty('--pointer-x', `${event.clientX}px`);
+      document.documentElement.style.setProperty('--pointer-y', `${event.clientY}px`);
+      pointerGlow?.classList.add('is-visible');
+    });
+  });
+
+  document.documentElement.addEventListener('pointerleave', () => {
+    pointerGlow?.classList.remove('is-visible');
+  });
+
+  document.querySelectorAll(
+    '.repo-card, .skill-card, .resume-card, .credential-card, .tool-tile, .cloud-flow, .profile-visual'
+  ).forEach((card) => {
+    card.classList.add('depth-card');
+
+    card.addEventListener('pointermove', (event) => {
+      const bounds = card.getBoundingClientRect();
+      const x = (event.clientX - bounds.left) / bounds.width;
+      const y = (event.clientY - bounds.top) / bounds.height;
+      const rotateX = (0.5 - y) * (card.classList.contains('tool-tile') ? 10 : 7);
+      const rotateY = (x - 0.5) * (card.classList.contains('tool-tile') ? 12 : 9);
+
+      card.style.setProperty('--tilt-x', `${rotateX.toFixed(2)}deg`);
+      card.style.setProperty('--tilt-y', `${rotateY.toFixed(2)}deg`);
+      card.style.setProperty('--shine-x', `${(x * 100).toFixed(1)}%`);
+      card.style.setProperty('--shine-y', `${(y * 100).toFixed(1)}%`);
+      card.classList.add('is-tilting');
+    });
+
+    card.addEventListener('pointerleave', () => {
+      card.style.setProperty('--tilt-x', '0deg');
+      card.style.setProperty('--tilt-y', '0deg');
+      card.style.setProperty('--shine-x', '50%');
+      card.style.setProperty('--shine-y', '50%');
+      card.classList.remove('is-tilting');
+    });
+  });
+}
+
 const sections = document.querySelectorAll('main section[id]');
 const navLinksList = document.querySelectorAll('.nav-links a[href^="#"]');
 
@@ -101,7 +154,7 @@ if ('IntersectionObserver' in window) {
   }, { threshold: .12 });
 
   document.querySelectorAll(
-    '.hero-profile, .hero h1, .hero-lede, .cloud-flow, .hero-actions, .hero-note, .terminal-wrap, .section-heading, .repo-card, .tool-tile, .resume-card, .about-content'
+    '.hero-profile, .hero h1, .hero-lede, .cloud-flow, .hero-actions, .hero-note, .terminal-wrap, .section-heading, .repo-card, .tool-tile, .resume-card, .credential-card, .about-content'
   ).forEach((element) => {
     element.classList.add('reveal');
     revealObserver.observe(element);
